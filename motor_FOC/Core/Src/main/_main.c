@@ -3,13 +3,13 @@
 #include "HY_MOD/motor/main.h"
 
 // overwrite default weak function
-void motor_start_spin(MotorParameter *motor)
-{
-	motor_set_rotor_mode(motor, MOTOR_SENSOR_HALL_EXTI);
-	motor_set_ctrl_mode(motor, MOTOR_CTRL_FOC_NORMAL);
-	motor_set_rotate_mode(motor, MOTOR_ROTATE_NORMAL);
-	motor_set_speed(motor, -80.0f);
-}
+// void motor_start_spin(MotorParameter *motor)
+// {
+// 	motor_set_rotor_mode(motor, MOTOR_SENSOR_HALL_EXTI);
+// 	motor_set_ctrl_mode(motor, MOTOR_CTRL_FOC_NORMAL);
+// 	motor_set_rotate_mode(motor, MOTOR_ROTATE_NORMAL);
+// 	motor_set_speed(motor, -80.0f);
+// }
 
 #include "HY_MOD/adc/main.h"
 
