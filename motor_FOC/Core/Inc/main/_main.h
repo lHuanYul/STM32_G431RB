@@ -5,6 +5,6 @@
 #include "HY_MOD/fdcan/basic.h"
 extern FdcanParametar fdcan_h;
 #include "HY_MOD/motor/basic.h"
-extern MotorParameter motor_h;
+extern MotorParam motor_h;
 
 void MY_Button(void);

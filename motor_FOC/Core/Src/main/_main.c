@@ -3,7 +3,7 @@
 #include "HY_MOD/motor/main.h"
 
 // overwrite default weak function
-// void motor_start_spin(MotorParameter *motor)
+// void motor_start_spin(MotorParam *motor)
 // {
 // 	motor_set_rotor_mode(motor, MOTOR_SENSOR_HALL_EXTI);
 // 	motor_set_ctrl_mode(motor, MOTOR_CTRL_FOC_NORMAL);
@@ -16,7 +16,7 @@
 // void EXTI15_10_IRQHandler(void)
 inline void MY_Button(void)
 {
-    adcm_max_min_reset(&motor_h.adc_h.u_cur.adc);
+    adcm_max_min_reset(&motor_h.adc.u_cur.adc);
     // motor_h.rotor.vir_tri = 1;
 }
 

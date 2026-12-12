@@ -4,7 +4,10 @@
 #include "HY_MOD/main/tim.h"
 #include "HY_MOD/motor/basic.h"
 
-MotorParameter motor_h = {
+#define MOTOR_ADC_I_IIR_FC  3000.0f // 電流: 100Hz 電頻率約落後 1.9°
+#define MOTOR_ADC_V_IIR_FC  2000.0f // 電壓: 200Hz 電頻率約落後 5.7°
+
+MotorParam motor_h = {
     .system.const_h = {
         .model = &MOTOR_MODEL,
         .PWM_htimx          = &htim1,
@@ -63,7 +66,7 @@ MotorParameter motor_h = {
     },
     .speed.save_stop_omega = 1.0f,
     // Yellow Green Blue (42BLF01)
-    .adc_h = {
+    .adc = {
         .u_cur.adc = {
             .model = &adc_I_amc3302_R4m,
             // ADC1 CH14 PB11 0.097
@@ -112,8 +115,16 @@ MotorParameter motor_h = {
                 .rankx = ADC_INJECTED_RANK_3,
             },
         },
+        // 一階 IIR 低通截止頻率 (Hz), 0 = 不濾波, 取樣率 = PWM 中斷頻率
+        // 相位落後 = atan(f / fc): 電流需遠高於電流環頻寬, 電壓過零點會延後
+        .u_cur.iir_fc = MOTOR_ADC_I_IIR_FC,
+        .v_cur.iir_fc = MOTOR_ADC_I_IIR_FC,
+        .w_cur.iir_fc = MOTOR_ADC_I_IIR_FC,
+        .u_vol.iir_fc = MOTOR_ADC_V_IIR_FC,
+        .v_vol.iir_fc = MOTOR_ADC_V_IIR_FC,
+        .w_vol.iir_fc = MOTOR_ADC_V_IIR_FC,
     },
-    .deg_h = {
+    .deg = {
         // Setting in HY_MCU_MOD/motor/ctrl_deg.c
         // .pi_omega = {},
         .pi_current = {
@@ -123,7 +134,7 @@ MotorParameter motor_h = {
             .min = 0.0f,
         },
     },
-    .foc_h = {
+    .foc = {
         // Setting in HY_MCU_MOD/motor/ctrl_foc.c
         // .pi_omega = {},
         // .pi_Id_h = {},
