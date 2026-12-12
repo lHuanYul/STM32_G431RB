@@ -6,6 +6,7 @@
 
 #define MOTOR_ADC_I_IIR_FC  3000.0f // 電流: 100Hz 電頻率約落後 1.9°
 #define MOTOR_ADC_V_IIR_FC  2000.0f // 電壓: 200Hz 電頻率約落後 5.7°
+#define MOTOR_BEMF_LPF_FC   150.0f  // BEMF LPF 截止 (Hz), 約額定電頻率; 落後於 vec_ctrl_bemf() 以 atan(ωe/wc) 補償
 
 MotorParam motor_h = {
     .system.const_h = {
@@ -139,5 +140,6 @@ MotorParam motor_h = {
         // .pi_omega = {},
         // .pi_Id_h = {},
         // .pi_Iq_h = {},
+        .bemf.lpf_wc = PI_MUL(2) * MOTOR_BEMF_LPF_FC,
     },
 };

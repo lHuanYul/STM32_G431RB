@@ -33,6 +33,8 @@
 #define MOTOR_I_BW_INDEX    10.0f
 #define MOTOR_VBUS          24.0f
 #define MOTOR_MAX_MODULATION_INDEX 1.0f // 0.95f
+// SVPWM: 1 = min–max 零序注入, 0 = 扇區 + T1/T2 七段式
+#define MOTOR_SVPWM_MINMAX  1
 #define MOTOR_MODEL         motor_agv // motor_42BLF01
 #define MOTOR_SPD_CNT       6
 #define MOTOR_HISTORY_LEN   100
