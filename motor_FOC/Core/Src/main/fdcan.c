@@ -6,6 +6,7 @@
 
 static FdcanPkt tx[FDCAN_TRSM_BUF_CAP];
 static FdcanPkt rx[FDCAN_RECV_BUF_CAP];
+static FdcanPkt mtx[FDCAN_MOTOR_BUF_CAP];
 FdcanParametar fdcan_h = {
     .const_h = {
         .hfdcanx    = &hfdcan1,
@@ -19,5 +20,9 @@ FdcanParametar fdcan_h = {
     .rx_buf = {
         .buf = rx,
         .cap = FDCAN_RECV_BUF_CAP,
+    },
+    .motor_tx_buf = {
+        .buf = mtx,
+        .cap = FDCAN_MOTOR_BUF_CAP,
     },
 };

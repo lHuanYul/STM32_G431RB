@@ -36,7 +36,6 @@
 // SVPWM: 1 = min–max 零序注入, 0 = 扇區 + T1/T2 七段式
 #define MOTOR_SVPWM_MINMAX  1
 #define MOTOR_MODEL         motor_agv // motor_42BLF01
-#define MOTOR_SPD_CNT       6
 #define MOTOR_HISTORY_LEN   100
 // 20kHz 50us pwm
 #define TIM1_PSC        0
@@ -69,14 +68,13 @@
 // #define FDCAN_FIFO1_FILTER0_ID_MIN  0x000
 // #define FDCAN_FIFO1_FILTER0_ID_MAX  0x7FF
 #define MOTOR_LEFT
-#define CAN_ID_WHEEL_RET_IDQ    (uint16_t)0x101
 #ifdef MOTOR_LEFT
 // 739
-#define CAN_ID_WHEEL_RET_RPM    CAN_ID_WHEEL_LEFT_RET_RPM
+#define CAN_ID_WHEEL_RET        CAN_ID_WHEEL_LEFT_RET
 #define CAN_ID_WHEEL_SET_RPM    CAN_ID_WHEEL_LEFT_SET_RPM
 #else
 // 734
-#define CAN_ID_WHEEL_RET_RPM    CAN_ID_WHEEL_RIGHT_RET_RPM
+#define CAN_ID_WHEEL_RET        CAN_ID_WHEEL_RIGHT_RET
 #define CAN_ID_WHEEL_SET_RPM    CAN_ID_WHEEL_RIGHT_SET_RPM
 #endif
 #define FDCAN_STD_FILTER_NBR    0
@@ -90,6 +88,7 @@
 #define FDCAN_PKT_LEN           64
 #define FDCAN_TRSM_BUF_CAP      16
 #define FDCAN_RECV_BUF_CAP      16
+#define FDCAN_MOTOR_BUF_CAP     4   // 馬達回報封包 (需為 2 的冪次)
 
 // ! Also CHECK ALL basic.c file
 // ! SYSTEM config END ------------------------------

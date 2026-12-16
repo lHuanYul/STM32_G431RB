@@ -34,6 +34,13 @@ void HAL_TIM_PWM_PulseFinishedCallback(TIM_HandleTypeDef *htim)
     }
 }
 
+#include "HY_MOD/fdcan/callback.h"
+
+void HAL_FDCAN_TxBufferAbortCallback(FDCAN_HandleTypeDef *hfdcan, uint32_t BufferIndexes)
+{
+    FDCAN_HAL_TxBufferAbortCB_CALL(fdcan_h, hfdcan, BufferIndexes);
+}
+
 void HAL_ADCEx_InjectedConvCpltCallback(ADC_HandleTypeDef *hadc)
 {
 }

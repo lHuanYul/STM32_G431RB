@@ -49,6 +49,11 @@ void HAL_FDCAN_TxEventFifoCallback(FDCAN_HandleTypeDef *hfdcan, uint32_t TxEvent
     FDCAN_HAL_TxEventFifoCB_CALL(fdcan_h, hfdcan, TxEventFifoITs);
 }
 
+void HAL_FDCAN_TxBufferAbortCallback(FDCAN_HandleTypeDef *hfdcan, uint32_t BufferIndexes)
+{
+    FDCAN_HAL_TxBufferAbortCB_CALL(fdcan_h, hfdcan, BufferIndexes);
+}
+
 void HAL_FDCAN_RxFifo0Callback(FDCAN_HandleTypeDef *hfdcan, uint32_t RxFifo0ITs)
 {
     FDCAN_HAL_RxFifo0CB_CALL(fdcan_h, hfdcan, RxFifo0ITs);
