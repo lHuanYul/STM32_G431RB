@@ -32,7 +32,8 @@
 // PWM_f(20k) / (10~20) * PI_MUL(2)
 #define MOTOR_I_BW_INDEX    10.0f
 #define MOTOR_VBUS          24.0f
-#define MOTOR_MAX_MODULATION_INDEX 1.0f // 0.95f
+// 零向量 T0 = T7 = (1 - m) / 2 * 50us, 須容納 ADC 取樣 1.12us + 切換餘裕 -> m <= 0.95
+#define MOTOR_MAX_MODULATION_INDEX 0.95f
 // SVPWM: 1 = min–max 零序注入, 0 = 扇區 + T1/T2 七段式
 #define MOTOR_SVPWM_MINMAX  1
 #define MOTOR_MODEL         motor_agv // motor_42BLF01
@@ -40,7 +41,10 @@
 // 20kHz 50us pwm
 #define TIM1_PSC        0
 #define TIM1_ARR        4250 // Max: 65535
-#define TIM1_ADC_TRI_DL 70 // 47.5 + 12.5 + 3
+// ADC 在中點 (CNT 頂點) 前觸發: CH4 PWM1 + ADC 下降緣觸發, 上數到 ARR - DL 時觸發
+// 取樣 47.5 ADC clk / 42.5MHz = 1.118us, 前移一半 0.559us * 170MHz ≈ 95 TIM1 tick
+// 使第一組電流 (u / v) 取樣窗口以中點為中心
+#define TIM1_ADC_TRI_DL 95
 // Motor Time Calculate
 #define TIM2_PSC        0
 #define TIM2_ARR        UINT32_MAX // Max: 4294967295

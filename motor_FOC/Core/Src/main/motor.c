@@ -69,7 +69,7 @@ MotorParam motor_h = {
     // Yellow Green Blue (42BLF01)
     .adc = {
         .u_cur.adc = {
-            .model = &adc_I_amc3302_R4m,
+            .model = &adc_I_amc3302_R1m2,
             // ADC1 CH14 PB11 0.097
             .basic.const_h = {
                 .hadcx = &hadc1,
@@ -77,7 +77,7 @@ MotorParam motor_h = {
             },
         },
         .v_cur.adc = {
-            .model = &adc_I_amc3302_R4m,
+            .model = &adc_I_amc3302_R1m2,
             // ADC2 CH12 PB2
             .basic.const_h = {
                 .hadcx = &hadc2,
@@ -85,7 +85,7 @@ MotorParam motor_h = {
             },
         },
         .w_cur.adc = {
-            .model = &adc_I_amc3302_R4m,
+            .model = &adc_I_amc3302_R1m2,
             // ADC1 CH12 PB1
             .basic.const_h = {
                 .hadcx = &hadc1,
