@@ -16,12 +16,12 @@ NUCLEO-G431RB (STM32G431RB, Cortex-M4F, 170 MHz) 上的 BLDC 馬達 FOC 控制�
 ## 程式架構 (跨兩個 repo)
 
 核心邏輯**不在此 repo**，而在共用模組庫 `../../HY_MCU_MOD/STM32` (另一個 git repo，VS Code workspace 中名為 `HY_MOD`)：
-- `.project` 以 linked resource 把它掛成專案內的 `STM32/` 資料夾並一起編譯；include 路徑為 `STM32/Inc`，故寫 `#include "HY_MOD/motor/basic.h"`。
+- `.project` 以 linked resource 把它掛成專案內的 `STM32/` 資料夾並一起編譯；include 路徑為 `STM32/Inc`，故寫 `#include "HY_MOD/bldc/basic.h"`。
 - 模組：`motor/` (FOC、120 度方波、Hall 轉子估測、PI、Clarke/Park/SVPWM 於 `math/`)、`fdcan/` (封包收發)、`adc/`、`main/` (tim、buffer、typedef 等共用)，另有許多此專案未啟用的模組。
 - 每個模組的 `.c` 都以 `#ifdef HY_MOD_STM32_<MODULE>` 包住，**由本專案的 `Core/Inc/main/config.h` 決定啟用哪些模組**。
 - 模組 `.c` 會反向 `#include "main/_main.h"`，以取得本專案的設定與 `motor_h` / `fdcan_h` 等全域實例。修改 HY_MOD 會影響其他使用它的 MCU 專案。
 - 模組大量使用 `__weak` 函式 (例如 `motor_start_spin`)，本專案可覆寫以客製行為。
-- `HY_MOD/motor/README.md` 有 `MotorParam` 結構樹的中文說明。
+- `HY_MOD/bldc/README.md` 有 `MotorParam` 結構樹的中文說明。
 
 本專案自己的程式碼集中在：
 - `Core/Inc/main/config.h`：**系統設定中心**。MCU / 模組啟用巨集、馬達型號 (`MOTOR_MODEL`)、母線電壓、TIM1 PWM (20 kHz, ARR 4250) / ADC 觸發延遲、死區、FDCAN filter 與 CAN ID、左右輪選擇。註解要求修改時一併檢查各模組的 `basic.c`。
