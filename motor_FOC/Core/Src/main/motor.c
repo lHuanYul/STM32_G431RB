@@ -2,7 +2,7 @@
 #include "tim.h"
 #include "adc.h"
 #include "HY_MOD/main/tim.h"
-#include "HY_MOD/bldc/basic.h"
+#include "HY_MOD/motor/basic.h"
 
 #define MOTOR_ADC_I_IIR_FC  3000.0f // 電流: 100Hz 電頻率約落後 1.9°
 #define MOTOR_ADC_V_IIR_FC  2000.0f // 電壓: 200Hz 電頻率約落後 5.7°

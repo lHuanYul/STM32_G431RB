@@ -1,6 +1,6 @@
 #include "main/_main.h"
 #include "HY_MOD/main/tim.h"
-#include "HY_MOD/bldc/main.h"
+#include "HY_MOD/motor/main.h"
 
 // overwrite default weak function
 // void motor_start_spin(MotorParam *motor)
@@ -20,7 +20,7 @@ inline void MY_Button(void)
     // motor_h.rotor.vir_tri = 1;
 }
 
-#include "HY_MOD/bldc/callback.h"
+#include "HY_MOD/motor/callback.h"
 #include "HY_MOD/fdcan/callback.h"
 
 void HAL_TIM_IC_CaptureCallback(TIM_HandleTypeDef *htim)
@@ -65,7 +65,7 @@ void HAL_FDCAN_RxFifo1Callback(FDCAN_HandleTypeDef *hfdcan, uint32_t RxFifo1ITs)
 }
 
 #include "HY_MOD/fdcan/main.h"
-#include "HY_MOD/bldc/main.h"
+#include "HY_MOD/motor/main.h"
 #define DEFALT_TASK_DELAY_MS 50
 uint32_t default_running;
 uint32_t system_clk;
