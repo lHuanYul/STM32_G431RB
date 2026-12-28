@@ -31,7 +31,8 @@
 // #define MOTOR_AUTO_SPIN
 // PWM_f(20k) / (10~20) * PI_MUL(2)
 #define MOTOR_I_BW_INDEX    10.0f
-#define MOTOR_VBUS          24.0f
+// 母線電壓 (V), 須與實際電源一致: 決定 V_base (電流環 Kp / BEMF 電壓模型)
+#define MOTOR_VBUS          30.0f
 // 零向量 T0 = T7 = (1 - m) / 2 * 50us, 須容納 ADC 取樣 1.12us + 切換餘裕 -> m <= 0.95
 #define MOTOR_MAX_MODULATION_INDEX 0.95f
 // SVPWM: 1 = min–max 零序注入, 0 = 扇區 + T1/T2 七段式
